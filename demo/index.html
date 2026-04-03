@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Source Selector — Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/styles.css">
+  <style>
+    body { margin: 0; font-family: 'EB Garamond', serif; min-height: 100vh; }
+    .demo-controls {
+      position: fixed; bottom: 16px; left: 16px; z-index: 100;
+      display: flex; gap: 8px;
+    }
+    .demo-controls button {
+      font-family: 'EB Garamond', serif; padding: 6px 14px;
+      border: 1px solid #ccc; background: #fff; cursor: pointer; font-size: 0.9em;
+    }
+    .demo-controls button:hover { background: #eee; }
+  </style>
+</head>
+<body>
+  <div id="library-container"></div>
+  <div class="demo-controls">
+    <button id="btn-theme">Toggle Dark Mode</button>
+    <button id="btn-log">Log Selection</button>
+  </div>
+
+  <!--
+    NOTE: ES modules require a server (file:// won't work due to CORS).
+    Run: npx serve . -l 3000     (or python3 -m http.server 3000)
+    Then open http://localhost:3000/demo/
+
+    For convenience, we inline the module below so the demo also works from file://
+  -->
+  <script src="../src/library-selector.js"></script>
+  <script>
+    const EXAMPLE_DATA = [
+      {
+        id: 'docs', name: 'Documentation', icon: '\u{1F4D6}', meta: '3 walls \u00b7 24 volumes',
+        walls: [
+          { name: 'API References', shelves: [
+            { name: 'REST Endpoints', volumes: [
+              { n: 'Authentication API v3', fresh: '2026-04-01', preview: 'OAuth2 flows, token lifecycle, refresh mechanics, and scope definitions for the public API gateway.', tags: ['auth','oauth','api','security'] },
+              { n: 'Users & Accounts API', fresh: '2026-03-28', preview: 'CRUD operations for user profiles, account settings, team membership, and role assignments.', tags: ['users','accounts','api','roles'] },
+              { n: 'Billing API v2', fresh: '2026-03-15', preview: 'Subscription management, invoice generation, payment method endpoints, and webhook event schemas.', tags: ['billing','payments','api','webhooks'] },
+              { n: 'Search API', fresh: '2026-04-02', preview: 'Full-text search, faceted filtering, pagination, and relevance tuning parameters.', tags: ['search','api','elasticsearch','query'] },
+              { n: 'Notifications API', fresh: '2025-11-20', preview: 'Push notification delivery, preference management, template rendering, and delivery receipts.', tags: ['notifications','push','api','templates'] },
+            ]},
+            { name: 'GraphQL Schema', volumes: [
+              { n: 'Core Schema Definitions', fresh: '2026-03-30', preview: 'Root query and mutation types, shared interfaces, union types, and custom scalar definitions.', tags: ['graphql','schema','types'] },
+              { n: 'Subscription Types', fresh: '2026-03-22', preview: 'Real-time subscription resolvers for activity feeds, chat messages, and collaboration cursors.', tags: ['graphql','subscriptions','realtime'] },
+              { n: 'Federation Gateway Config', fresh: '2026-02-14', preview: 'Apollo Federation directives, subgraph stitching rules, and entity resolution strategies.', tags: ['graphql','federation','apollo'] },
+            ]},
+          ]},
+          { name: 'Guides & Tutorials', shelves: [
+            { name: 'Getting Started', volumes: [
+              { n: 'Quickstart Guide', fresh: '2026-03-25', preview: 'Zero-to-running in five minutes: environment setup, first API call, and basic data model walkthrough.', tags: ['quickstart','onboarding','tutorial'] },
+              { n: 'SDK Installation', fresh: '2026-04-01', preview: 'Installation instructions for Python, Node.js, Go, and Rust SDKs with version compatibility matrix.', tags: ['sdk','installation','setup'] },
+              { n: 'Environment Configuration', fresh: '2026-03-18', preview: 'Config file reference, environment variable precedence, secrets management, and multi-stage deploy profiles.', tags: ['config','environment','secrets'] },
+            ]},
+            { name: 'Advanced Patterns', volumes: [
+              { n: 'Rate Limiting & Backoff', fresh: '2026-03-10', preview: 'Adaptive rate limiting strategies, exponential backoff with jitter, and circuit-breaker integration.', tags: ['rate-limiting','backoff','resilience'] },
+              { n: 'Batch Processing Cookbook', fresh: '2026-02-28', preview: 'Chunked uploads, parallel fan-out, dead-letter queues, and idempotency key patterns.', tags: ['batch','parallel','idempotency'] },
+              { n: 'Webhook Security', fresh: '2025-12-05', preview: 'HMAC signature verification, replay attack prevention, IP allowlisting, and payload encryption.', tags: ['webhooks','security','hmac'] },
+              { n: 'Multi-Tenancy Patterns', fresh: '2026-03-20', preview: 'Schema-per-tenant vs row-level isolation, tenant context propagation, and cross-tenant safeguards.', tags: ['multi-tenancy','isolation','architecture'] },
+            ]},
+          ]},
+          { name: 'Architecture', shelves: [
+            { name: 'System Design', volumes: [
+              { n: 'Service Topology Overview', fresh: '2026-03-29', preview: 'High-level service map showing 23 microservices, message bus topology, and external integration points.', tags: ['architecture','microservices','topology'] },
+              { n: 'Data Flow Diagrams', fresh: '2026-03-12', preview: 'End-to-end data lineage from ingestion through transformation pipelines to serving layer.', tags: ['data-flow','pipeline','lineage'] },
+              { n: 'Disaster Recovery Plan', fresh: '2025-10-30', preview: 'RTO/RPO targets, failover procedures, backup verification schedules, and cross-region replication.', tags: ['disaster-recovery','failover','backup'] },
+            ]},
+          ]},
+        ]
+      },
+      {
+        id: 'code', name: 'Codebase', icon: '\u{1F4BB}', meta: '2 walls \u00b7 18 volumes',
+        walls: [
+          { name: 'Frontend', shelves: [
+            { name: 'Components', volumes: [
+              { n: 'Design System Primitives', fresh: '2026-04-02', preview: 'Button, Input, Modal, Toast, and Tooltip primitives with accessibility annotations and theme tokens.', tags: ['components','design-system','a11y'] },
+              { n: 'Form Library', fresh: '2026-03-26', preview: 'Declarative form builder with validation schemas, conditional fields, and multi-step wizard support.', tags: ['forms','validation','wizard'] },
+              { n: 'Data Visualization', fresh: '2026-03-19', preview: 'Chart components wrapping D3: line, bar, scatter, heatmap with responsive resize handling.', tags: ['charts','d3','visualization'] },
+              { n: 'Rich Text Editor', fresh: '2026-02-10', preview: 'ProseMirror-based editor with collaborative cursors, slash commands, and custom block extensions.', tags: ['editor','prosemirror','collaboration'] },
+            ]},
+            { name: 'State Management', volumes: [
+              { n: 'Store Architecture', fresh: '2026-03-31', preview: 'Zustand store slices, selector memoization patterns, and hydration from server-rendered state.', tags: ['state','zustand','store'] },
+              { n: 'Cache Layer', fresh: '2026-03-24', preview: 'TanStack Query configuration, optimistic updates, cache invalidation rules, and prefetch strategies.', tags: ['cache','tanstack-query','optimistic'] },
+              { n: 'Real-time Sync', fresh: '2026-03-08', preview: 'WebSocket connection manager, conflict resolution via CRDTs, and offline queue reconciliation.', tags: ['realtime','websocket','crdt'] },
+            ]},
+          ]},
+          { name: 'Backend', shelves: [
+            { name: 'Services', volumes: [
+              { n: 'Auth Service', fresh: '2026-04-01', preview: 'JWT issuance, session management, MFA enrollment flows, and SSO provider integration.', tags: ['auth','jwt','mfa','sso'] },
+              { n: 'Notification Service', fresh: '2026-03-27', preview: 'Multi-channel dispatcher (email, SMS, push, in-app) with template engine and delivery tracking.', tags: ['notifications','email','sms'] },
+              { n: 'Search Indexer', fresh: '2026-03-14', preview: 'Elasticsearch index management, document enrichment pipeline, synonym dictionaries.', tags: ['search','elasticsearch','indexing'] },
+              { n: 'Payment Processor', fresh: '2026-03-05', preview: 'Stripe integration, payment intent lifecycle, refund workflows, and PCI compliance boundary.', tags: ['payments','stripe','pci'] },
+              { n: 'Analytics Collector', fresh: '2025-11-15', preview: 'Event ingestion API, schema registry, clickstream sessionization, and warehouse sink connectors.', tags: ['analytics','events','clickstream'] },
+            ]},
+            { name: 'Infrastructure', volumes: [
+              { n: 'Terraform Modules', fresh: '2026-03-30', preview: 'Reusable IaC modules for VPC, EKS clusters, RDS instances, and S3 bucket policies.', tags: ['terraform','iac','aws'] },
+              { n: 'CI/CD Pipelines', fresh: '2026-03-21', preview: 'GitHub Actions workflows for build, test, deploy with canary releases and rollback triggers.', tags: ['ci-cd','github-actions','canary'] },
+              { n: 'Observability Stack', fresh: '2026-03-17', preview: 'OpenTelemetry instrumentation, Grafana dashboards, PagerDuty escalation policies.', tags: ['observability','opentelemetry','grafana'] },
+              { n: 'Database Migrations', fresh: '2026-04-02', preview: 'Migration runner, schema versioning strategy, zero-downtime migration patterns.', tags: ['database','migrations','schema'] },
+            ]},
+          ]},
+        ]
+      },
+      {
+        id: 'data', name: 'Data Sources', icon: '\u{1F5C4}\u{FE0F}', meta: '2 walls \u00b7 12 volumes',
+        walls: [
+          { name: 'Databases', shelves: [
+            { name: 'Primary Stores', volumes: [
+              { n: 'Users PostgreSQL', fresh: '2026-04-03', preview: 'Core user table schemas, indexes, partitioning strategy, and row-level security policies.', tags: ['postgres','users','rls'] },
+              { n: 'Orders PostgreSQL', fresh: '2026-04-03', preview: 'Order lifecycle tables, foreign key relationships, materialized views for reporting.', tags: ['postgres','orders','views'] },
+              { n: 'Sessions Redis', fresh: '2026-03-29', preview: 'Session storage schema, TTL policies, cluster topology, and eviction strategy.', tags: ['redis','sessions','cache'] },
+              { n: 'Content MongoDB', fresh: '2026-03-22', preview: 'Document schemas for CMS content, embedded vs referenced patterns, text indexes.', tags: ['mongodb','cms','documents'] },
+            ]},
+            { name: 'Analytics Warehouse', volumes: [
+              { n: 'Snowflake Schema Guide', fresh: '2026-03-25', preview: 'Star schema design, dimension tables, fact tables, and incremental refresh strategy.', tags: ['snowflake','star-schema','analytics'] },
+              { n: 'dbt Models', fresh: '2026-03-20', preview: 'dbt project structure, staging/intermediate/mart layer conventions, tests, and docs.', tags: ['dbt','models','data-transform'] },
+              { n: 'Looker Explores', fresh: '2025-12-18', preview: 'LookML model definitions, explore joins, derived tables, and caching policies.', tags: ['looker','lookml','explores'] },
+            ]},
+          ]},
+          { name: 'External Integrations', shelves: [
+            { name: 'Third-Party APIs', volumes: [
+              { n: 'Stripe Connect', fresh: '2026-03-28', preview: 'Platform account setup, connected account onboarding, payout scheduling.', tags: ['stripe','connect','payouts'] },
+              { n: 'Twilio Messaging', fresh: '2026-03-11', preview: 'SMS/MMS sending, number provisioning, conversation API, and delivery webhooks.', tags: ['twilio','sms','messaging'] },
+              { n: 'SendGrid Email', fresh: '2026-02-20', preview: 'Transactional email templates, dynamic data, suppression management.', tags: ['sendgrid','email','templates'] },
+              { n: 'AWS S3 Storage', fresh: '2026-03-30', preview: 'Bucket policies, presigned URL generation, lifecycle rules, cross-region replication.', tags: ['aws','s3','storage'] },
+              { n: 'Google Maps Platform', fresh: '2025-09-14', preview: 'Geocoding, directions, places autocomplete, and static map image generation.', tags: ['google-maps','geocoding','directions'] },
+            ]},
+          ]},
+        ]
+      },
+      {
+        id: 'comms', name: 'Communications', icon: '\u{1F4AC}', meta: '2 walls \u00b7 9 volumes',
+        walls: [
+          { name: 'Team Knowledge', shelves: [
+            { name: 'Decision Records', volumes: [
+              { n: 'ADR-042: Event Sourcing Migration', fresh: '2026-03-15', preview: 'Decision to adopt event sourcing for the order domain, trade-offs vs CRUD.', tags: ['adr','event-sourcing','architecture'] },
+              { n: 'ADR-043: GraphQL Federation', fresh: '2026-03-22', preview: 'Rationale for moving from monolithic schema to federated subgraphs.', tags: ['adr','graphql','federation'] },
+              { n: 'ADR-044: Observability Platform', fresh: '2026-04-01', preview: 'Selection of OpenTelemetry over vendor-specific agents, cost analysis.', tags: ['adr','observability','opentelemetry'] },
+              { n: 'RFC: API Versioning Strategy', fresh: '2026-02-05', preview: 'Proposal for URL-path versioning with sunset headers and deprecation policy.', tags: ['rfc','api-versioning','deprecation'] },
+            ]},
+            { name: 'Meeting Notes', volumes: [
+              { n: 'Platform Team Sync \u2014 Mar 31', fresh: '2026-03-31', preview: 'Discussion of Q2 OKRs, Kubernetes upgrade timeline, and DX improvements.', tags: ['meeting','platform','okrs'] },
+              { n: 'Incident Retro #127', fresh: '2026-03-27', preview: 'Post-mortem for March 26 payment processing outage: root cause and action items.', tags: ['incident','retro','payments'] },
+              { n: 'Product Roadmap Review \u2014 Q2', fresh: '2026-03-20', preview: 'Prioritized feature list for Q2, resource allocation, cross-team dependencies.', tags: ['roadmap','product','q2'] },
+            ]},
+          ]},
+          { name: 'Project Channels', shelves: [
+            { name: 'Active Threads', volumes: [
+              { n: '#platform-migration', fresh: '2026-04-02', preview: 'Kubernetes 1.29 upgrade blockers, node pool rotation strategy, and testing checklist.', tags: ['slack','kubernetes','migration'] },
+              { n: '#incidents \u2014 Payment Alerts', fresh: '2026-03-26', preview: 'Real-time thread during payment gateway degradation: status updates and workarounds.', tags: ['slack','incident','payments'] },
+            ]},
+          ]},
+        ]
+      },
+    ];
+
+    const EXAMPLE_RECOMMENDATIONS = {
+      'Authentication API v3': ['Auth Service', 'Webhook Security'],
+      'Auth Service': ['Authentication API v3', 'Sessions Redis'],
+      'Users & Accounts API': ['Users PostgreSQL', 'Store Architecture'],
+      'Billing API v2': ['Payment Processor', 'Stripe Connect'],
+      'Search API': ['Search Indexer', 'Snowflake Schema Guide'],
+      'Core Schema Definitions': ['Subscription Types', 'Federation Gateway Config'],
+      'Service Topology Overview': ['Data Flow Diagrams', 'Disaster Recovery Plan'],
+      'Design System Primitives': ['Form Library', 'Data Visualization'],
+      'Store Architecture': ['Cache Layer', 'Real-time Sync'],
+      'Payment Processor': ['Billing API v2', 'Stripe Connect'],
+      'Terraform Modules': ['CI/CD Pipelines', 'Observability Stack'],
+      'Users PostgreSQL': ['Users & Accounts API', 'Database Migrations'],
+      'dbt Models': ['Snowflake Schema Guide', 'Looker Explores'],
+      'ADR-042: Event Sourcing Migration': ['Orders PostgreSQL', 'Service Topology Overview'],
+      'Incident Retro #127': ['#incidents \u2014 Payment Alerts', 'Observability Stack'],
+    };
+
+    const lib = new LibrarySelector(document.getElementById('library-container'), {
+      data: EXAMPLE_DATA,
+      recommendations: EXAMPLE_RECOMMENDATIONS,
+      onSelect: (selected) => console.log('Selected:', selected),
+      onQuery: (query) => console.log('Query mode:', query),
+    });
+
+    document.getElementById('btn-theme').addEventListener('click', () => {
+      const current = lib.container.dataset.theme;
+      lib.setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+    document.getElementById('btn-log').addEventListener('click', () => {
+      const sel = lib.getSelected();
+      console.log('Current selection:', sel);
+      alert('Selected ' + sel.length + ' sources. Check console for details.');
+    });
+
+    lib.container.addEventListener('source:select', e => console.log('source:select', e.detail));
+    lib.container.addEventListener('source:deselect', e => console.log('source:deselect', e.detail));
+    lib.container.addEventListener('query:enter', e => console.log('query:enter', e.detail));
+    lib.container.addEventListener('query:exit', () => console.log('query:exit'));
+  </script>
+</body>
+</html>

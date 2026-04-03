@@ -1,0 +1,37 @@
+{
+  "name": "library-selector",
+  "version": "0.1.0",
+  "description": "A visual, hierarchical source picker for RAG systems — browse knowledge sources through hand-drawn library illustrations",
+  "type": "module",
+  "main": "src/library-selector.js",
+  "module": "src/index.js",
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "default": "./src/library-selector.js"
+    },
+    "./styles": "./src/styles.css"
+  },
+  "files": [
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "npx serve . -l 3000 --no-clipboard"
+  },
+  "keywords": [
+    "rag",
+    "source-selector",
+    "knowledge-base",
+    "ui-component",
+    "library",
+    "visualization",
+    "svg"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": ""
+  }
+}

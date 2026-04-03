@@ -1,0 +1,303 @@
+/* ==========================================================================
+   Library Selector — Styles
+   All selectors scoped under .library-selector
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Courier+Prime&display=swap');
+
+/* ---------- Variables ---------- */
+.library-selector {
+  --ls-ink: #1a1a1a;
+  --ls-ink-light: #555;
+  --ls-ink-faint: #999;
+  --ls-paper: #f7f3eb;
+  --ls-paper-dark: #ede8dc;
+  --ls-accent: #4a6e8a;
+  --ls-accent-light: #6a9ec4;
+  --ls-recommend: #b07830;
+  --ls-stale: #cc6644;
+  --ls-fresh: #5a8a5a;
+  font-family: 'EB Garamond', Georgia, serif;
+  color: var(--ls-ink);
+  background: var(--ls-paper);
+  position: relative;
+  min-height: 100vh;
+}
+.library-selector *, .library-selector *::before, .library-selector *::after { box-sizing: border-box; }
+
+/* ---------- Dark Mode ---------- */
+.library-selector[data-theme="dark"] {
+  --ls-ink: #e0e0e0;
+  --ls-ink-light: #aaa;
+  --ls-ink-faint: #777;
+  --ls-paper: #1a1a1a;
+  --ls-paper-dark: #141414;
+  --ls-accent: #6a9ec4;
+  --ls-recommend: #d4983c;
+  --ls-stale: #dd7755;
+  --ls-fresh: #6aaa6a;
+}
+.library-selector[data-theme="dark"] .ls-collection-card { background: #222; border-color: #333; }
+.library-selector[data-theme="dark"] .ls-search-input { background: #222; border-color: #444; color: var(--ls-ink); }
+.library-selector[data-theme="dark"] .ls-sidebar { background: #1e1e1e; border-color: #333; }
+.library-selector[data-theme="dark"] .ls-tooltip { background: #252525; border-color: #444; }
+.library-selector[data-theme="dark"] .ls-btn { background: #2a2a2a; border-color: #444; color: var(--ls-ink-light); }
+.library-selector[data-theme="dark"] .ls-sidebar-item { background: #252525; border-color: #333; }
+.library-selector[data-theme="dark"] .ls-query-item { background: #222; border-color: #333; }
+.library-selector[data-theme="dark"] .ls-volumes-shelf-bar { background: #2a2520; border-color: #444; }
+.library-selector[data-theme="dark"] .ls-volume-spine { background: #2a2a2a; border-color: #444; }
+
+/* ---------- Focus ---------- */
+.library-selector *:focus-visible { outline: 2px solid var(--ls-accent); outline-offset: 2px; }
+
+/* ---------- Layout ---------- */
+.library-selector .ls-wrapper { display: flex; flex-direction: column; min-height: 100vh; }
+.library-selector .ls-layout { display: flex; flex: 1; }
+.library-selector .ls-main {
+  flex: 1; padding: 24px 30px 60px; display: flex; flex-direction: column; align-items: center;
+  outline: none;
+}
+
+/* ---------- Search ---------- */
+.library-selector .ls-search-bar { width: 100%; max-width: 640px; margin: 0 auto 20px; }
+.library-selector .ls-search-input {
+  width: 100%; font-family: 'EB Garamond', serif; font-size: 1.1em;
+  padding: 12px 20px; border: 1.5px solid #c0b8a8; background: #fff;
+  border-radius: 2px; outline: none;
+}
+.library-selector .ls-search-input:focus { border-color: var(--ls-accent); }
+.library-selector .ls-search-input::placeholder { color: #b0a898; font-style: italic; }
+
+/* ---------- Breadcrumb ---------- */
+.library-selector .ls-breadcrumb {
+  width: 100%; max-width: 640px; margin: 0 auto 16px;
+  font-size: 0.95em; color: var(--ls-ink-faint); padding: 0 4px;
+}
+.library-selector .ls-breadcrumb-link {
+  color: var(--ls-accent); cursor: pointer; text-decoration: none;
+  background: none; border: none; font: inherit; padding: 0;
+}
+.library-selector .ls-breadcrumb-link:hover { text-decoration: underline; }
+.library-selector .ls-breadcrumb-sep { margin: 0 6px; color: #ccc; }
+
+/* ---------- Empty ---------- */
+.library-selector .ls-empty {
+  text-align: center; color: var(--ls-ink-faint); padding: 60px 20px;
+  font-style: italic; font-size: 1.05em;
+}
+
+/* ---------- Collections Grid ---------- */
+.library-selector .ls-collections-grid {
+  display: flex; flex-direction: column; gap: 10px;
+  width: 100%; max-width: 600px;
+}
+.library-selector .ls-collection-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 18px; border: 1px solid #d0c8b8; background: #fff;
+  cursor: pointer; transition: all 0.15s; position: relative;
+}
+.library-selector .ls-collection-card:hover { border-color: #a09880; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.library-selector .ls-collection-card.ls-selected { border-left: 3px solid var(--ls-accent); background: rgba(74,110,138,0.04); }
+.library-selector .ls-collection-icon { font-size: 1.4em; width: 30px; text-align: center; opacity: 0.7; flex-shrink: 0; }
+.library-selector .ls-collection-name { font-size: 1.1em; font-weight: 600; flex: 1; }
+.library-selector .ls-collection-meta { font-size: 0.88em; color: var(--ls-ink-faint); margin-top: 2px; }
+.library-selector .ls-collection-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+/* ---------- Buttons ---------- */
+.library-selector .ls-btn {
+  font-family: 'EB Garamond', serif; font-size: 0.88em;
+  padding: 5px 12px; border: 1px solid #c0b8a8; background: var(--ls-paper);
+  cursor: pointer; color: var(--ls-ink-light); transition: all 0.12s;
+}
+.library-selector .ls-btn:hover { background: var(--ls-paper-dark); color: var(--ls-ink); }
+.library-selector .ls-btn.ls-active,
+.library-selector .ls-btn-select.ls-active {
+  background: var(--ls-accent); color: #fff; border-color: var(--ls-accent);
+}
+.library-selector .ls-btn-open { }
+.library-selector .ls-btn-select { }
+
+/* ---------- Hex Room ---------- */
+.library-selector .ls-hex-svg {
+  width: 100%; max-width: 560px; height: auto; display: block; margin: 0 auto;
+}
+.library-selector .ls-hex-room { fill: none; stroke: #3a3428; stroke-width: 1.5; }
+.library-selector .ls-hex-wall { fill: transparent; cursor: pointer; transition: fill 0.15s; }
+.library-selector .ls-hex-wall:hover { fill: rgba(74,110,138,0.06); }
+.library-selector .ls-hex-wall:focus-visible { fill: rgba(74,110,138,0.08); }
+.library-selector .ls-hex-label {
+  font-family: 'EB Garamond', serif; font-size: 13px; fill: var(--ls-ink-light);
+  text-anchor: middle; pointer-events: none; font-weight: 500;
+}
+.library-selector .ls-hex-wall-line { stroke: #4a4438; stroke-width: 1.2; }
+.library-selector .ls-hex-spine { stroke-linecap: round; }
+.library-selector .ls-hex-center-label {
+  font-family: 'EB Garamond', serif; font-size: 14px; fill: var(--ls-ink-faint);
+  text-anchor: middle;
+}
+.library-selector .ls-hex-sel-dot { }
+
+/* ---------- Bookcase ---------- */
+.library-selector .ls-bookcase-svg {
+  width: 100%; max-width: 680px; height: auto; display: block; margin: 0 auto;
+}
+.library-selector .ls-bookcase-frame { stroke: #3a3428; fill: none; }
+.library-selector .ls-bookcase-plank { stroke: #5a5040; }
+.library-selector .ls-bookcase-shelf { fill: transparent; cursor: pointer; transition: fill 0.12s; }
+.library-selector .ls-bookcase-shelf:hover { fill: rgba(74,110,138,0.07); }
+.library-selector .ls-bookcase-shelf:focus-visible { fill: rgba(74,110,138,0.1); }
+.library-selector .ls-bookcase-label {
+  font-family: 'EB Garamond', serif; font-size: 12px; fill: #8a8070;
+  text-anchor: end; font-style: italic; pointer-events: none;
+}
+.library-selector .ls-bookcase-sel-dot { }
+
+/* ---------- Volumes ---------- */
+.library-selector .ls-volumes-container { width: 100%; max-width: 680px; margin: 0 auto; }
+.library-selector .ls-volumes-shelf-bar {
+  width: 100%; padding: 8px 16px; background: #e8e2d4; border: 1px solid #c0b8a8;
+  margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.92em;
+}
+.library-selector .ls-volumes-row {
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 10px 0;
+}
+.library-selector .ls-volume-spine {
+  width: 52px; min-height: 72px; border: 1px solid #bbb; background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 0.78em; cursor: pointer; transition: all 0.15s; padding: 6px 4px;
+  text-align: center; line-height: 1.2; position: relative;
+}
+.library-selector .ls-volume-spine:hover {
+  border-color: #666; background: #f5f2ec; transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.library-selector .ls-volume-spine.ls-selected {
+  background: rgba(74,110,138,0.1); border-color: var(--ls-accent); border-width: 2px;
+}
+.library-selector .ls-volume-spine.ls-volume-focused {
+  outline: 2px solid var(--ls-accent); outline-offset: 2px;
+}
+.library-selector .ls-volume-label {
+  overflow: hidden; text-overflow: ellipsis; display: -webkit-box;
+  -webkit-line-clamp: 3; -webkit-box-orient: vertical; word-break: break-word;
+}
+.library-selector .ls-volume-dot {
+  width: 6px; height: 6px; border-radius: 50%; margin-top: 4px; flex-shrink: 0;
+}
+.library-selector .ls-freshness-fresh { background: var(--ls-fresh); }
+.library-selector .ls-freshness-moderate { background: #c4a040; }
+.library-selector .ls-freshness-stale { background: var(--ls-stale); opacity: 0.7; }
+
+/* Volume staleness fading */
+.library-selector .ls-volume-spine[data-freshness="stale"] { opacity: 0.5; }
+.library-selector .ls-volume-spine[data-freshness="moderate"] { opacity: 0.8; }
+
+/* ---------- Sidebar ---------- */
+.library-selector .ls-sidebar {
+  width: 300px; background: #f0ece3; border-left: 1px solid #d0c8b8;
+  display: flex; flex-direction: column; flex-shrink: 0;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.library-selector .ls-sidebar-title {
+  font-size: 1.05em; font-weight: 600; padding: 16px 18px 12px;
+  border-bottom: 1px solid #d0c8b8; margin: 0;
+}
+.library-selector .ls-sidebar-empty {
+  text-align: center; color: #bbb; padding: 40px 16px;
+  font-style: italic; font-size: 0.92em; margin: 0;
+}
+.library-selector .ls-sidebar-list {
+  list-style: none; padding: 10px 12px; flex: 1; overflow-y: auto; margin: 0;
+}
+.library-selector .ls-sidebar-item {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; background: #fff; border: 1px solid #d0c8b8;
+  margin-bottom: 5px; font-size: 0.88em;
+}
+.library-selector .ls-sidebar-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.library-selector .ls-sidebar-remove {
+  background: none; border: none; color: #bbb; cursor: pointer;
+  font-size: 1.2em; padding: 0 4px; font-family: inherit;
+}
+.library-selector .ls-sidebar-remove:hover { color: #c44; }
+
+/* ---------- Recommendations ---------- */
+.library-selector .ls-recommendations {
+  width: 100%; max-width: 680px; margin: 12px auto 0;
+  padding: 12px 16px; background: rgba(176,120,48,0.06);
+  border: 1px solid rgba(176,120,48,0.15);
+}
+.library-selector .ls-recommendations:empty { display: none; }
+.library-selector .ls-rec-title {
+  font-size: 0.9em; font-weight: 500; color: var(--ls-recommend);
+  margin: 0 0 8px; padding: 0;
+}
+.library-selector .ls-rec-item {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 0 6px 6px 0;
+}
+.library-selector .ls-rec-path { font-size: 0.8em; color: var(--ls-ink-faint); }
+.library-selector .ls-rec-text { margin: 0; font-size: 0.85em; }
+
+/* ---------- Tooltip ---------- */
+.library-selector .ls-tooltip {
+  position: absolute; z-index: 100; background: #fff; border: 1px solid #c0b8a8;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12); padding: 12px 14px; max-width: 300px;
+  font-size: 0.88em; line-height: 1.5; pointer-events: none;
+}
+.library-selector .ls-tooltip-name { font-weight: 600; display: block; margin-bottom: 4px; }
+.library-selector .ls-tooltip-preview { color: var(--ls-ink-light); font-size: 0.9em; margin: 4px 0; }
+.library-selector .ls-tooltip-tags { font-size: 0.8em; color: var(--ls-ink-faint); margin-top: 4px; }
+.library-selector .ls-tooltip-freshness { font-size: 0.8em; margin-top: 4px; }
+.library-selector .ls-tooltip-freshness.ls-freshness-fresh { color: var(--ls-fresh); }
+.library-selector .ls-tooltip-freshness.ls-freshness-stale { color: var(--ls-stale); }
+.library-selector .ls-tooltip-freshness.ls-freshness-moderate { color: #c4a040; }
+
+/* ---------- Query Mode ---------- */
+.library-selector .ls-query-header {
+  width: 100%; max-width: 640px; margin: 0 auto 16px;
+  padding: 10px 16px; background: rgba(74,110,138,0.08);
+  border: 1px solid rgba(74,110,138,0.2); display: flex;
+  align-items: center; justify-content: space-between; font-size: 0.95em;
+  color: var(--ls-accent);
+}
+.library-selector .ls-btn-exit-query { font-size: 0.88em; }
+.library-selector .ls-query-results {
+  width: 100%; max-width: 640px; display: flex; flex-direction: column; gap: 8px;
+}
+.library-selector .ls-query-item {
+  padding: 12px 14px; border: 1px solid #d0c8b8; background: #fff;
+  transition: all 0.12s;
+}
+.library-selector .ls-query-item:hover { border-color: #a09880; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+.library-selector .ls-query-info { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+.library-selector .ls-query-name { font-size: 1.05em; }
+.library-selector .ls-query-location { font-size: 0.82em; color: var(--ls-ink-faint); }
+.library-selector .ls-query-freshness { font-size: 0.78em; }
+.library-selector .ls-query-score {
+  font-size: 0.75em; padding: 1px 8px; border-radius: 10px;
+  background: rgba(74,110,138,0.12); color: var(--ls-accent); font-weight: 500;
+}
+.library-selector .ls-query-preview { font-size: 0.88em; color: var(--ls-ink-light); margin: 6px 0 0; }
+.library-selector .ls-query-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.library-selector .ls-query-tag {
+  font-size: 0.75em; padding: 1px 6px; background: var(--ls-paper-dark);
+  color: var(--ls-ink-faint); border-radius: 2px;
+}
+.library-selector .ls-query-actions { display: flex; gap: 6px; margin-top: 8px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .library-selector .ls-sidebar { width: 240px; }
+}
+@media (max-width: 700px) {
+  .library-selector .ls-layout { flex-direction: column; }
+  .library-selector .ls-sidebar {
+    width: 100%; height: auto; position: static; border-left: none;
+    border-top: 1px solid #d0c8b8;
+  }
+  .library-selector .ls-hex-svg { max-width: 100%; }
+  .library-selector .ls-bookcase-svg { max-width: 100%; }
+  .library-selector .ls-volume-spine { width: 44px; min-height: 60px; font-size: 0.7em; }
+}
